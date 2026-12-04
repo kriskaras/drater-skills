@@ -4,7 +4,8 @@
   "repository": {
     "owner": "kriskaras",
     "name": "drater-skills",
-    "branch": "main"
+    "branch": "main",
+    "tally_form": ""
   },
   "skills": [
     {
@@ -20,7 +21,81 @@
       "standalone_url": "https://raw.githubusercontent.com/kriskaras/drater-skills/main/skills/example-weekly-priorities/STANDALONE.md",
       "native_url": "https://github.com/kriskaras/drater-skills/releases/download/example-weekly-priorities-v1.0.0/example-weekly-priorities.zip",
       "page_url": "https://github.com/kriskaras/drater-skills/blob/main/skills/example-weekly-priorities",
-      "updated": "2026-12-04"
+      "updated": "2026-12-04",
+      "keyword": "",
+      "dm_link": ""
+    },
+    {
+      "id": "youtube-hook-bridge",
+      "name": "Build a Bridge From What They Click to What They Need",
+      "description": "Finds the gap between the Shorts topics people click and the skill you teach, then writes 3 bridge Shorts that open on the click topic and cross to your skill. Use for YouTube Shorts.",
+      "version": "1.0.0",
+      "category": "content",
+      "status": "published",
+      "capabilities": [
+        "web-fetch",
+        "image-input"
+      ],
+      "standalone_url": "https://raw.githubusercontent.com/kriskaras/drater-skills/main/skills/youtube-hook-bridge/STANDALONE.md",
+      "native_url": "https://github.com/kriskaras/drater-skills/releases/download/youtube-hook-bridge-v1.0.0/youtube-hook-bridge.zip",
+      "page_url": "https://github.com/kriskaras/drater-skills/blob/main/skills/youtube-hook-bridge",
+      "updated": "2026-12-04",
+      "keyword": "BRIDGE",
+      "dm_link": ""
+    },
+    {
+      "id": "youtube-lead-magnet-checklist",
+      "name": "Give Before You Ask: A Free Step Before Your Form",
+      "description": "Checks whether your YouTube channel offers a free step before your form, then writes a one-page checklist from your featured video, plus the link, opt-in page and delivery email.",
+      "version": "1.0.0",
+      "category": "content",
+      "status": "published",
+      "capabilities": [
+        "web-fetch",
+        "image-input"
+      ],
+      "standalone_url": "https://raw.githubusercontent.com/kriskaras/drater-skills/main/skills/youtube-lead-magnet-checklist/STANDALONE.md",
+      "native_url": "https://github.com/kriskaras/drater-skills/releases/download/youtube-lead-magnet-checklist-v1.0.0/youtube-lead-magnet-checklist.zip",
+      "page_url": "https://github.com/kriskaras/drater-skills/blob/main/skills/youtube-lead-magnet-checklist",
+      "updated": "2026-12-04",
+      "keyword": "CHECKLIST",
+      "dm_link": ""
+    },
+    {
+      "id": "youtube-proof-placement",
+      "name": "Put Your Proof Where the Eyes Are",
+      "description": "Checks if your YouTube client results get far fewer views than your popular videos, then writes the lines to place one real result inside the videos people already watch.",
+      "version": "1.0.0",
+      "category": "content",
+      "status": "published",
+      "capabilities": [
+        "web-fetch",
+        "image-input"
+      ],
+      "standalone_url": "https://raw.githubusercontent.com/kriskaras/drater-skills/main/skills/youtube-proof-placement/STANDALONE.md",
+      "native_url": "https://github.com/kriskaras/drater-skills/releases/download/youtube-proof-placement-v1.0.0/youtube-proof-placement.zip",
+      "page_url": "https://github.com/kriskaras/drater-skills/blob/main/skills/youtube-proof-placement",
+      "updated": "2026-12-04",
+      "keyword": "PROOF",
+      "dm_link": ""
+    },
+    {
+      "id": "youtube-winning-videos",
+      "name": "Point Your Winning Videos at One Door",
+      "description": "Finds the one story your most-viewed YouTube videos share, picks one next step for viewers, and writes closing lines, pinned comments and description lines that point every winner at it.",
+      "version": "1.0.0",
+      "category": "content",
+      "status": "published",
+      "capabilities": [
+        "web-fetch",
+        "image-input"
+      ],
+      "standalone_url": "https://raw.githubusercontent.com/kriskaras/drater-skills/main/skills/youtube-winning-videos/STANDALONE.md",
+      "native_url": "https://github.com/kriskaras/drater-skills/releases/download/youtube-winning-videos-v1.0.0/youtube-winning-videos.zip",
+      "page_url": "https://github.com/kriskaras/drater-skills/blob/main/skills/youtube-winning-videos",
+      "updated": "2026-12-04",
+      "keyword": "WINNERS",
+      "dm_link": ""
     }
   ]
 }

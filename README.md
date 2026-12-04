@@ -32,9 +32,13 @@ Each skill is also a native Claude skill. Download the skill's ZIP from the
 ## Available skills
 
 <!-- skills-table:start -->
-| Skill | What it does | Status |
-|---|---|---|
-| [Weekly Priorities (test skill)](skills/example-weekly-priorities/) | Test skill. Turns a messy task list into a ranked plan for the week, with one first action per task. Use to check an assistant can load a Drater skill and follow it. | example |
+| Skill | Comment keyword | Link to send | What it does |
+|---|---|---|---|
+| [Weekly Priorities (test skill)](skills/example-weekly-priorities/) |  |  | Test skill. Turns a messy task list into a ranked plan for the week, with one first action per task. Use to check an assistant can load a Drater skill and follow it. |
+| [Build a Bridge From What They Click to What They Need](skills/youtube-hook-bridge/) | BRIDGE | Tally form not set yet | Finds the gap between the Shorts topics people click and the skill you teach, then writes 3 bridge Shorts that open on the click topic and cross to your skill. Use for YouTube Shorts. |
+| [Give Before You Ask: A Free Step Before Your Form](skills/youtube-lead-magnet-checklist/) | CHECKLIST | Tally form not set yet | Checks whether your YouTube channel offers a free step before your form, then writes a one-page checklist from your featured video, plus the link, opt-in page and delivery email. |
+| [Put Your Proof Where the Eyes Are](skills/youtube-proof-placement/) | PROOF | Tally form not set yet | Checks if your YouTube client results get far fewer views than your popular videos, then writes the lines to place one real result inside the videos people already watch. |
+| [Point Your Winning Videos at One Door](skills/youtube-winning-videos/) | WINNERS | Tally form not set yet | Finds the one story your most-viewed YouTube videos share, picks one next step for viewers, and writes closing lines, pinned comments and description lines that point every winner at it. |
 <!-- skills-table:end -->
 
 The same list is in [`catalog.json`](catalog.json) for tools.
