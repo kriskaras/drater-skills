@@ -114,8 +114,11 @@ a half-written skill to `main` under an existing id.
 
 ## Licence decision
 
-`LICENSE` currently says "all rights reserved, no licence granted". Before the repository
-goes public, pick one (this is not legal advice):
+**Decided 2026-12-04: option A.** All rights reserved, plus permission to use the skills
+free with your own AI assistant for yourself or your own business. No redistribution,
+resale or reposting; links may be shared. The wording in `LICENSE` is custom, not a
+standard licence, and has not been checked by a lawyer. Options considered (not legal
+advice):
 
 | Option | What people may do | Fit for lead magnets |
 |---|---|---|
@@ -124,5 +127,4 @@ goes public, pick one (this is not legal advice):
 | C. CC BY-NC 4.0 | Share and edit, non-commercial only | Poor: your audience are businesses, so their own use is commercial |
 | D. MIT or CC BY 4.0 | Anything, including resale and rebranding | Weakest: competitors can rebrand the skills |
 
-Recommendation: **A** if the skills are the asset you want to protect; **B** if reach
-matters more than control.
+To change the licence later, edit `LICENSE` and this section together.

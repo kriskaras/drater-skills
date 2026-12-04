@@ -67,6 +67,6 @@ dist/      ZIPs (git-ignored)
 
 ## Open questions (founder)
 
-1. Licence (see `docs/PUBLISHING.md`, "Licence decision").
+1. Licence: DECIDED 2026-12-04, option A (all rights reserved + free use). See `LICENSE`.
 2. GitHub owner: personal `kriskaras` (assumed) or a Drater organisation.
 3. Approval to create the repo and make it public.
