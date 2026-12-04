@@ -413,19 +413,22 @@ def forbid_terms(path: str) -> list[str]:
     return terms
 
 
-def squash(s: str) -> str:
-    """Lowercase, accents removed, only letters and digits kept: 'José  Núñez' and 'jose-nunez' both -> 'josenunez'."""
+def words(s: str) -> str:
+    """Accents removed, lowercase, any run of other characters is one space, padded with a space at each end:
+    'José-Núñez' and 'jose  nunez' both -> ' jose nunez '. Matching whole words means a term never matches the end
+    of one word joined to the start of the next. A name written with no space is covered by its own space-free term."""
     s = unicodedata.normalize("NFKD", s)
-    return "".join(c for c in s if not unicodedata.combining(c) and c.isalnum()).lower()
+    s = "".join(c if c.isalnum() else " " for c in s if not unicodedata.combining(c)).lower()
+    return " " + " ".join(s.split()) + " "
 
 
 def forbidden_hits(text: str, forbidden) -> list[int]:
     """1-based numbers of the forbidden terms found in text (the term itself is the lead's words: never printed)."""
-    low, sq = text.lower(), squash(text)
+    w = words(text)
     hits = []
     for i, term in enumerate(forbidden, 1):
-        t = squash(term)
-        if term in low or (len(t) >= 4 and t in sq):
+        t = words(term)
+        if t.strip() and t in w:
             hits.append(i)
     return hits
 
