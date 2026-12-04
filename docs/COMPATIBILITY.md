@@ -65,9 +65,9 @@ overflow is explained; every task appears once.
 | Date | Platform and plan | Activation prompt | Manual fallback | Native install | Notes |
 |---|---|---|---|---|---|
 | | Claude web | not tested | not tested | not tested | |
-| | Claude Code | not tested | not tested | not tested | |
-| | ChatGPT web | not tested | not tested | n/a | |
+| 2026-12-04 | Claude Code | pass | not tested | not tested | Fetched with curl, quoted `#ac70743c`, output format correct |
+| 2026-12-04 | ChatGPT web (plan not recorded) | works | not tested | n/a | Founder reported it works; whether it quoted the `#` code was not recorded |
 | | Gemini web | not tested | not tested | n/a | |
 | | Codex CLI | not tested | not tested | not tested | |
 
-Nothing above is tested yet: the links only work once the repository is on GitHub.
+Rows marked "not tested" are untested. Do not claim them as working.
