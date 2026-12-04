@@ -1,0 +1,57 @@
+# Drater Skills
+
+Free AI skills from Drater, a growth systems company. Each skill is a step-by-step
+workflow that turns your AI assistant into a specialist for one problem in your marketing,
+sales or funnel. It asks for what it needs, checks your situation and gives you a clear
+plan.
+
+## Use a skill in 30 seconds
+
+1. Open the skill's folder below and open `ACTIVATION.md`.
+2. Copy the prompt.
+3. Paste it into ChatGPT, Claude, Gemini or another AI assistant that can open web links.
+
+The assistant reads the workflow from this repository and starts straight away.
+
+**If your assistant cannot open links:** open the skill's `STANDALONE.md`, copy the whole
+file (or download it), paste or upload it into the chat and say "Run this workflow".
+
+## Install a skill in Claude
+
+Each skill is also a native Claude skill. Download the skill's ZIP from the
+[Releases](../../releases) page. Do not unzip it.
+
+- **Claude (web or desktop app):** open Customize, then Skills. Choose "+", then
+  "Create skill", then "Upload a skill", and pick the ZIP. Code execution must be on
+  (Settings, Capabilities). Availability depends on your Claude plan.
+- **Claude Code:** unzip the file into `~/.claude/skills/` so that you get
+  `~/.claude/skills/<skill-id>/SKILL.md`.
+- **Codex and other tools that support Agent Skills:** unzip into that tool's skills folder
+  (for Codex: `~/.agents/skills/`).
+
+## Available skills
+
+<!-- skills-table:start -->
+| Skill | What it does | Status |
+|---|---|---|
+| [Weekly Priorities (test skill)](skills/example-weekly-priorities/) | Test skill. Turns a messy task list into a ranked plan for the week, with one first action per task. Use to check an assistant can load a Drater skill and follow it. | example |
+<!-- skills-table:end -->
+
+The same list is in [`catalog.json`](catalog.json) for tools.
+
+## Compatibility and limits
+
+- A skill runs inside your own AI assistant. Results depend on that assistant and on what
+  you give it.
+- Pasting the activation prompt only loads the workflow into the current chat. It does not
+  install anything. Start a new chat and you paste it again.
+- Some assistants cannot open web links, or only open some sites. Use the manual fallback.
+- What we have tested on each platform is listed in
+  [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md). Untested means untested.
+- Skills never ask for passwords or payment details and never tell your assistant to send
+  your data anywhere.
+
+## For the Drater team
+
+How to publish a skill: [docs/PUBLISHING.md](docs/PUBLISHING.md).
+Security rules: [SECURITY.md](SECURITY.md). Licence: [LICENSE](LICENSE).

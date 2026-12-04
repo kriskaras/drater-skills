@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "publisher": "Drater",
+  "repository": {
+    "owner": "kriskaras",
+    "name": "drater-skills",
+    "branch": "main"
+  },
+  "skills": [
+    {
+      "id": "example-weekly-priorities",
+      "name": "Weekly Priorities (test skill)",
+      "description": "Test skill. Turns a messy task list into a ranked plan for the week, with one first action per task. Use to check an assistant can load a Drater skill and follow it.",
+      "version": "1.0.0",
+      "category": "example",
+      "status": "example",
+      "capabilities": [
+        "none"
+      ],
+      "standalone_url": "https://raw.githubusercontent.com/kriskaras/drater-skills/main/skills/example-weekly-priorities/STANDALONE.md",
+      "native_url": "https://github.com/kriskaras/drater-skills/releases/download/example-weekly-priorities-v1.0.0/example-weekly-priorities.zip",
+      "page_url": "https://github.com/kriskaras/drater-skills/blob/main/skills/example-weekly-priorities",
+      "updated": "2026-12-04"
+    }
+  ]
+}
