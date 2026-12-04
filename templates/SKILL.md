@@ -7,6 +7,7 @@ metadata:
   version: "1.0.0"
   category: "funnels"
   status: "draft"
+  keyword: "KEYWORD"
   capabilities: "none"
   updated: "YYYY-MM-DD"
 ---
