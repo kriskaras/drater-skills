@@ -7,6 +7,7 @@ workflow cannot drift apart.
 
   python3 scripts/skills.py build            regenerate generated files
   python3 scripts/skills.py check            validate, fail on drift, scan for secrets
+  python3 scripts/skills.py check --forbid-file F   also fail if any term in F (one per line) appears
   python3 scripts/skills.py package <id>     write dist/<id>.zip (native Claude skill)
   python3 scripts/skills.py prompt <id>      print the activation prompt
 """
@@ -398,7 +399,19 @@ def publishable_files() -> list[Path]:
     return [ROOT / f for f in out.stdout.split("\0") if f]
 
 
-def scan(paths) -> list[str]:
+def forbid_terms(path: str) -> list[str]:
+    """Terms one run must never publish (a reel's creator: name, handle, site). One per line."""
+    f = Path(path)
+    if not f.is_file():
+        raise Fail(f"--forbid-file {path}: no such file")
+    lines = [t.strip().lower() for t in f.read_text(encoding="utf-8").splitlines()]
+    terms = [t for t in lines if t and not t.startswith("#")]
+    if not terms:
+        raise Fail(f"--forbid-file {path}: has no terms, so the check would prove nothing")
+    return terms
+
+
+def scan(paths, forbidden=()) -> list[str]:
     found, terms = [], internal_terms()
     for p in paths:
         if p.suffix.lower() in BINARY_SUFFIXES or not p.is_file():
@@ -414,10 +427,14 @@ def scan(paths) -> list[str]:
         for term in terms:
             if term in low:
                 found.append(f"{p.relative_to(ROOT)}: internal term '{term}'")
+        for term in forbidden:
+            if term in low:
+                found.append(f"{p.relative_to(ROOT)}: names the reel's creator ('{term}')")
     return found
 
 
-def cmd_check() -> None:
+def cmd_check(forbid_file: str | None = None) -> None:
+    forbidden = forbid_terms(forbid_file) if forbid_file else []
     skills = all_skills()
     errs = [e for s in skills for e in validate(s)] + validate_all(skills)
     if not errs:
@@ -431,7 +448,7 @@ def cmd_check() -> None:
         if "Rules for authors" in s["body"]:
             errs.append(f"{s['id']}: delete the template's 'Rules for authors' comment")
     files = publishable_files()
-    errs += scan(files)
+    errs += scan(files, forbidden)
     if errs:
         raise Fail("check FAILED:\n" + "\n".join(f"- {e}" for e in errs))
     print(f"check ok: {len(skills)} skill(s), {len(files)} paths scanned")
@@ -465,8 +482,10 @@ def main(argv: list[str]) -> int:
     try:
         if argv[:1] == ["build"]:
             cmd_build()
-        elif argv[:1] == ["check"]:
+        elif argv == ["check"]:
             cmd_check()
+        elif argv[:2] == ["check", "--forbid-file"] and len(argv) == 3:
+            cmd_check(argv[2])
         elif argv[:1] == ["package"] and len(argv) == 2:
             cmd_package(argv[1])
         elif argv[:1] == ["prompt"] and len(argv) == 2:

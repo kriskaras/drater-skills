@@ -8,6 +8,8 @@ words `check` blocks) is never committed; copy it from a teammate into the repo 
 `check` refuses to run. On GitHub, turn on Settings, Security, "Private vulnerability
 reporting". Make sure your commits use a GitHub no-reply email (`git config user.email`).
 
+A skill for a Drater reel: read [WRITING-A-REEL-SKILL.md](WRITING-A-REEL-SKILL.md) first.
+
 ## 1. Create the skill from the template
 
 ```bash
