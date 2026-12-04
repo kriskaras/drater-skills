@@ -19,6 +19,8 @@ file lists the reel creator's name, handle and site (one per line). Both must pa
   fix, never the creator. Must not already exist.
 - `keyword`: the reel's comment keyword, exactly as the reel says it (capitals and digits only).
   `check` refuses a keyword another skill already uses.
+- Commit message: exactly `feat: add <id> skill (<KEYWORD>)`. With `--forbid-file`, `check` also reads the
+  messages of commits not yet on `main`.
 
 ## Hard rules
 - Frontmatter: only name, description, license, metadata. name = folder id. description max 200 chars,

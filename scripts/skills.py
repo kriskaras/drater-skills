@@ -18,6 +18,7 @@ import hashlib
 import re
 import subprocess
 import sys
+import unicodedata
 import zipfile
 from pathlib import Path
 
@@ -405,14 +406,43 @@ def forbid_terms(path: str) -> list[str]:
     if not f.is_file():
         raise Fail(f"--forbid-file {path}: no such file")
     lines = [t.strip().lower() for t in f.read_text(encoding="utf-8").splitlines()]
-    terms = [t for t in lines if t and not t.startswith("#")]
+    # Only "# " (hash, space) starts a comment, so a term like "#1 coach" is still a term.
+    terms = [t for t in lines if t and not t.startswith("# ") and t != "#"]
     if not terms:
         raise Fail(f"--forbid-file {path}: has no terms, so the check would prove nothing")
     return terms
 
 
+def squash(s: str) -> str:
+    """Lowercase, accents removed, only letters and digits kept: 'José  Núñez' and 'jose-nunez' both -> 'josenunez'."""
+    s = unicodedata.normalize("NFKD", s)
+    return "".join(c for c in s if not unicodedata.combining(c) and c.isalnum()).lower()
+
+
+def forbidden_hits(text: str, forbidden) -> list[int]:
+    """1-based numbers of the forbidden terms found in text (the term itself is the lead's words: never printed)."""
+    low, sq = text.lower(), squash(text)
+    hits = []
+    for i, term in enumerate(forbidden, 1):
+        t = squash(term)
+        if term in low or (len(t) >= 4 and t in sq):
+            hits.append(i)
+    return hits
+
+
+def commit_messages() -> str:
+    """Messages of the commits on this branch that main does not have yet: they go public on push too."""
+    out = subprocess.run(["git", "log", "main..HEAD", "--format=%B"], cwd=ROOT, capture_output=True, text=True)
+    if out.returncode != 0:
+        raise Fail("--forbid-file needs a local `main` branch to find this branch's commits: " + out.stderr.strip())
+    return out.stdout
+
+
 def scan(paths, forbidden=()) -> list[str]:
     found, terms = [], internal_terms()
+    if forbidden:
+        for i in forbidden_hits(commit_messages(), forbidden):
+            found.append(f"a commit message on this branch has forbidden term #{i} (the reel's creator)")
     for p in paths:
         if p.suffix.lower() in BINARY_SUFFIXES or not p.is_file():
             continue
@@ -427,9 +457,8 @@ def scan(paths, forbidden=()) -> list[str]:
         for term in terms:
             if term in low:
                 found.append(f"{p.relative_to(ROOT)}: internal term '{term}'")
-        for term in forbidden:
-            if term in low:
-                found.append(f"{p.relative_to(ROOT)}: names the reel's creator ('{term}')")
+        for i in forbidden_hits(text, forbidden):
+            found.append(f"{p.relative_to(ROOT)}: has forbidden term #{i} (the reel's creator)")
     return found
 
 
