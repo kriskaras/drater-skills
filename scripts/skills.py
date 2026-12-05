@@ -434,11 +434,15 @@ def forbidden_hits(text: str, forbidden) -> list[int]:
 
 
 def commit_messages() -> str:
-    """Messages of the commits on this branch that main does not have yet: they go public on push too."""
-    out = subprocess.run(["git", "log", "main..HEAD", "--format=%B"], cwd=ROOT, capture_output=True, text=True)
-    if out.returncode != 0:
-        raise Fail("--forbid-file needs a local `main` branch to find this branch's commits: " + out.stderr.strip())
-    return out.stdout
+    """Messages of the commits on this branch that GitHub's main does not have yet: they go public on push too.
+    Compares with origin/main (fresh after `git fetch`); a repo with no remote falls back to the local main."""
+    for base in ("origin/main", "main"):
+        if subprocess.run(["git", "rev-parse", "--verify", "--quiet", base], cwd=ROOT, capture_output=True).returncode == 0:
+            out = subprocess.run(["git", "log", f"{base}..HEAD", "--format=%B"], cwd=ROOT, capture_output=True, text=True)
+            if out.returncode != 0:
+                raise Fail("could not read this branch's commit messages: " + out.stderr.strip())
+            return out.stdout
+    raise Fail("--forbid-file needs origin/main or main to find this branch's commits")
 
 
 def scan(paths, forbidden=()) -> list[str]:
