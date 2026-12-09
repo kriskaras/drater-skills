@@ -80,6 +80,24 @@
       "dm_link": "https://tally.so/r/PR5KEQ?skill=youtube-proof-placement"
     },
     {
+      "id": "youtube-title-template",
+      "name": "Copy the Shape of Your Best Titles",
+      "description": "Finds the titles on your YouTube channel that already say what the viewer gets, names their shape, then rewrites your vague titles in that shape using only facts you give.",
+      "version": "1.0.0",
+      "category": "content",
+      "status": "published",
+      "capabilities": [
+        "web-fetch",
+        "image-input"
+      ],
+      "standalone_url": "https://raw.githubusercontent.com/kriskaras/drater-skills/main/skills/youtube-title-template/STANDALONE.md",
+      "native_url": "https://github.com/kriskaras/drater-skills/releases/download/youtube-title-template-v1.0.0/youtube-title-template.zip",
+      "page_url": "https://github.com/kriskaras/drater-skills/blob/main/skills/youtube-title-template",
+      "updated": "2026-12-09",
+      "keyword": "TITLES",
+      "dm_link": "https://tally.so/r/PR5KEQ?skill=youtube-title-template"
+    },
+    {
       "id": "youtube-winning-videos",
       "name": "Point Your Winning Videos at One Door",
       "description": "Finds the one story your most-viewed YouTube videos share, picks one next step for viewers, and writes closing lines, pinned comments and description lines that point every winner at it.",
