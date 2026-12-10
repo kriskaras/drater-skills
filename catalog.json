@@ -26,6 +26,24 @@
       "dm_link": ""
     },
     {
+      "id": "web-signup-first-screen",
+      "name": "Sell the Free Thing on the First Screen",
+      "description": "Checks what your free guide's sign-up page shows on a phone before any scroll, then rewrites the first screen so it sells the free thing, with the email field and button on it.",
+      "version": "1.0.0",
+      "category": "content",
+      "status": "published",
+      "capabilities": [
+        "web-fetch",
+        "image-input"
+      ],
+      "standalone_url": "https://raw.githubusercontent.com/kriskaras/drater-skills/main/skills/web-signup-first-screen/STANDALONE.md",
+      "native_url": "https://github.com/kriskaras/drater-skills/releases/download/web-signup-first-screen-v1.0.0/web-signup-first-screen.zip",
+      "page_url": "https://github.com/kriskaras/drater-skills/blob/main/skills/web-signup-first-screen",
+      "updated": "2026-12-10",
+      "keyword": "FOLD",
+      "dm_link": "https://tally.so/r/PR5KEQ?skill=web-signup-first-screen"
+    },
+    {
       "id": "youtube-hook-bridge",
       "name": "Build a Bridge From What They Click to What They Need",
       "description": "Finds the gap between the Shorts topics people click and the skill you teach, then writes 3 bridge Shorts that open on the click topic and cross to your skill. Use for YouTube Shorts.",
