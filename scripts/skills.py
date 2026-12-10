@@ -7,7 +7,8 @@ workflow cannot drift apart.
 
   python3 scripts/skills.py build            regenerate generated files
   python3 scripts/skills.py check            validate, fail on drift, scan for secrets
-  python3 scripts/skills.py check --forbid-file F   also fail if any term in F (one per line) appears
+  python3 scripts/skills.py check --forbid-file F   also fail if any term in F (one per line) appears in
+                                             what this branch adds compared with origin/main
   python3 scripts/skills.py package <id>     write dist/<id>.zip (native Claude skill)
   python3 scripts/skills.py prompt <id>      print the activation prompt
 """
@@ -433,23 +434,83 @@ def forbidden_hits(text: str, forbidden) -> list[int]:
     return hits
 
 
+def base_ref() -> str:
+    """The copy that is already public: origin/main (fresh after `git fetch`). Only a repo with no `origin` remote
+    falls back to the local main; an origin without origin/main is an error, never a silent fallback."""
+    def exists(ref: str) -> bool:
+        return subprocess.run(["git", "rev-parse", "--verify", "--quiet", ref], cwd=ROOT,
+                              capture_output=True).returncode == 0
+    if exists("origin/main"):
+        return "origin/main"
+    has_origin = subprocess.run(["git", "remote", "get-url", "origin"], cwd=ROOT, capture_output=True).returncode == 0
+    if has_origin:
+        raise Fail("--forbid-file: the origin remote has no origin/main; run `git fetch origin` first")
+    if exists("main"):
+        return "main"
+    raise Fail("--forbid-file needs origin/main or main to find what this branch adds")
+
+
+def git_bytes(*args: str, ok_missing: bool = False) -> bytes | None:
+    out = subprocess.run(["git", *args], cwd=ROOT, capture_output=True)
+    if out.returncode != 0:
+        if ok_missing:
+            return None
+        raise Fail(f"git {args[0]} failed: " + out.stderr.decode("utf-8", "replace").strip())
+    return out.stdout
+
+
+def git_out(*args: str) -> str:
+    return git_bytes(*args).decode("utf-8", "replace")
+
+
 def commit_messages() -> str:
-    """Messages of the commits on this branch that GitHub's main does not have yet: they go public on push too.
-    Compares with origin/main (fresh after `git fetch`); a repo with no remote falls back to the local main."""
-    for base in ("origin/main", "main"):
-        if subprocess.run(["git", "rev-parse", "--verify", "--quiet", base], cwd=ROOT, capture_output=True).returncode == 0:
-            out = subprocess.run(["git", "log", f"{base}..HEAD", "--format=%B"], cwd=ROOT, capture_output=True, text=True)
-            if out.returncode != 0:
-                raise Fail("could not read this branch's commit messages: " + out.stderr.strip())
-            return out.stdout
-    raise Fail("--forbid-file needs origin/main or main to find this branch's commits")
+    """Messages of the commits on this branch that GitHub's main does not have yet: they go public on push too."""
+    return git_out("log", f"{base_ref()}..HEAD", "--format=%B")
 
 
-def scan(paths, forbidden=()) -> list[str]:
+def term_counts(text: str, forbidden) -> list[int]:
+    w = words(text)
+    # Lookahead, so copies sharing a space (" jane jane ") each count.
+    return [len(re.findall(f"(?= {re.escape(words(t).strip())} )", w)) if words(t).strip() else 0
+            for t in forbidden]
+
+
+def forbid_scan(forbidden) -> list[str]:
+    """A reel creator's words (the forbid list) in anything this branch would newly publish: its commit messages,
+    and every file it adds or changes, as committed (HEAD) and as in the working tree. A file is a hit when a term
+    appears in it more often than in the public copy (origin/main). Text already public is not a hit, so a common
+    word from a creator's name in an old file does not block a new skill; a two-word name split over an old line
+    and a new one still is, because whole files are compared, not diff lines."""
+    base = base_ref()
+    found = [f"a commit message on this branch has forbidden term #{i} (the reel's creator)"
+             for i in forbidden_hits(commit_messages(), forbidden)]
+    paths: set[str] = set()
+    for args in (("diff", "--name-only", "--no-renames", "-z", base),
+                 ("diff", "--name-only", "--no-renames", "-z", base, "HEAD"),
+                 ("ls-files", "-o", "--exclude-standard", "-z")):
+        paths.update(f for f in git_out(*args).split("\0") if f)
+    for f in sorted(paths):
+        if Path(f).suffix.lower() in BINARY_SUFFIXES:
+            continue
+        old = git_bytes("show", f"{base}:{f}", ok_missing=True) or b""
+        before = term_counts(old.decode("utf-8", "replace"), forbidden)
+        versions = [git_bytes("show", f"HEAD:{f}", ok_missing=True)]
+        if (ROOT / f).is_file():
+            versions.append((ROOT / f).read_bytes())
+        hit = set()
+        for data in versions:
+            if data is None:
+                continue
+            for i, (now, was) in enumerate(zip(term_counts(data.decode("utf-8", "replace"), forbidden), before), 1):
+                if now > was:
+                    hit.add(i)
+        for i in sorted(hit):
+            found.append(f"{f}: has forbidden term #{i} (the reel's creator)")
+    return found
+
+
+def scan(paths) -> list[str]:
     found, terms = [], internal_terms()
-    if forbidden:
-        for i in forbidden_hits(commit_messages(), forbidden):
-            found.append(f"a commit message on this branch has forbidden term #{i} (the reel's creator)")
     for p in paths:
         if p.suffix.lower() in BINARY_SUFFIXES or not p.is_file():
             continue
@@ -464,8 +525,6 @@ def scan(paths, forbidden=()) -> list[str]:
         for term in terms:
             if term in low:
                 found.append(f"{p.relative_to(ROOT)}: internal term '{term}'")
-        for i in forbidden_hits(text, forbidden):
-            found.append(f"{p.relative_to(ROOT)}: has forbidden term #{i} (the reel's creator)")
     return found
 
 
@@ -484,7 +543,9 @@ def cmd_check(forbid_file: str | None = None) -> None:
         if "Rules for authors" in s["body"]:
             errs.append(f"{s['id']}: delete the template's 'Rules for authors' comment")
     files = publishable_files()
-    errs += scan(files, forbidden)
+    errs += scan(files)
+    if forbidden:
+        errs += forbid_scan(forbidden)
     if errs:
         raise Fail("check FAILED:\n" + "\n".join(f"- {e}" for e in errs))
     print(f"check ok: {len(skills)} skill(s), {len(files)} paths scanned")
