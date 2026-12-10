@@ -470,7 +470,9 @@ def commit_messages() -> str:
 
 def term_counts(text: str, forbidden) -> list[int]:
     w = words(text)
-    return [w.count(words(t)) if words(t).strip() else 0 for t in forbidden]
+    # Lookahead, so copies sharing a space (" jane jane ") each count.
+    return [len(re.findall(f"(?= {re.escape(words(t).strip())} )", w)) if words(t).strip() else 0
+            for t in forbidden]
 
 
 def forbid_scan(forbidden) -> list[str]:

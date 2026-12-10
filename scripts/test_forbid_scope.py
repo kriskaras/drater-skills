@@ -101,6 +101,10 @@ class ForbidScopeTest(unittest.TestCase):
         (self.root / "NEW.md").write_text("clean\n")
         self.assertTrue(any("NEW.md" in h for h in self.hits()))
 
+    def test_term_added_right_next_to_an_old_copy_is_a_hit(self):
+        (self.root / "SECURITY.md").write_text("We use the widget widget daily.\n")
+        self.assertEqual(len(self.hits()), 1)
+
     def test_origin_remote_without_origin_main_fails(self):
         git(self.root, "remote", "add", "origin", "https://example.invalid/x.git")
         with self.assertRaises(skills.Fail):
