@@ -435,19 +435,32 @@ def forbidden_hits(text: str, forbidden) -> list[int]:
 
 
 def base_ref() -> str:
-    """The copy that is already public: origin/main (fresh after `git fetch`); a repo with no remote falls back to
-    the local main."""
-    for base in ("origin/main", "main"):
-        if subprocess.run(["git", "rev-parse", "--verify", "--quiet", base], cwd=ROOT, capture_output=True).returncode == 0:
-            return base
+    """The copy that is already public: origin/main (fresh after `git fetch`). Only a repo with no `origin` remote
+    falls back to the local main; an origin without origin/main is an error, never a silent fallback."""
+    def exists(ref: str) -> bool:
+        return subprocess.run(["git", "rev-parse", "--verify", "--quiet", ref], cwd=ROOT,
+                              capture_output=True).returncode == 0
+    if exists("origin/main"):
+        return "origin/main"
+    has_origin = subprocess.run(["git", "remote", "get-url", "origin"], cwd=ROOT, capture_output=True).returncode == 0
+    if has_origin:
+        raise Fail("--forbid-file: the origin remote has no origin/main; run `git fetch origin` first")
+    if exists("main"):
+        return "main"
     raise Fail("--forbid-file needs origin/main or main to find what this branch adds")
 
 
-def git_out(*args: str) -> str:
-    out = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+def git_bytes(*args: str, ok_missing: bool = False) -> bytes | None:
+    out = subprocess.run(["git", *args], cwd=ROOT, capture_output=True)
     if out.returncode != 0:
-        raise Fail(f"git {args[0]} failed: " + out.stderr.strip())
+        if ok_missing:
+            return None
+        raise Fail(f"git {args[0]} failed: " + out.stderr.decode("utf-8", "replace").strip())
     return out.stdout
+
+
+def git_out(*args: str) -> str:
+    return git_bytes(*args).decode("utf-8", "replace")
 
 
 def commit_messages() -> str:
@@ -455,33 +468,41 @@ def commit_messages() -> str:
     return git_out("log", f"{base_ref()}..HEAD", "--format=%B")
 
 
-def added_text() -> dict[str, str]:
-    """What this branch would newly publish, per path: the lines it adds to files main already has, plus the whole
-    of every file main does not have (committed on this branch, uncommitted, or untracked). Text already on main is
-    public already, so a common word from a creator's name in an old file is not a hit; the same word anywhere this
-    branch adds it still is."""
-    base = base_ref()
-    changed = [f for f in git_out("diff", "--name-only", "-z", base).split("\0") if f]
-    untracked = [f for f in git_out("ls-files", "-o", "--exclude-standard", "-z").split("\0") if f]
-    out: dict[str, str] = {}
-    for f in changed:
-        if Path(f).suffix.lower() in BINARY_SUFFIXES or not (ROOT / f).is_file():
-            continue
-        diff = git_out("diff", "-U0", "--no-color", "--no-ext-diff", base, "--", f)
-        out[f] = "\n".join(l[1:] for l in diff.splitlines() if l.startswith("+") and not l.startswith("+++"))
-    for f in untracked:
-        if Path(f).suffix.lower() in BINARY_SUFFIXES or not (ROOT / f).is_file():
-            continue
-        out[f] = (ROOT / f).read_text(encoding="utf-8", errors="replace")
-    return out
+def term_counts(text: str, forbidden) -> list[int]:
+    w = words(text)
+    return [w.count(words(t)) if words(t).strip() else 0 for t in forbidden]
 
 
 def forbid_scan(forbidden) -> list[str]:
-    """A reel creator's words (the forbid list) in anything this branch adds: commit messages and added text."""
+    """A reel creator's words (the forbid list) in anything this branch would newly publish: its commit messages,
+    and every file it adds or changes, as committed (HEAD) and as in the working tree. A file is a hit when a term
+    appears in it more often than in the public copy (origin/main). Text already public is not a hit, so a common
+    word from a creator's name in an old file does not block a new skill; a two-word name split over an old line
+    and a new one still is, because whole files are compared, not diff lines."""
+    base = base_ref()
     found = [f"a commit message on this branch has forbidden term #{i} (the reel's creator)"
              for i in forbidden_hits(commit_messages(), forbidden)]
-    for f, text in added_text().items():
-        for i in forbidden_hits(text, forbidden):
+    paths: set[str] = set()
+    for args in (("diff", "--name-only", "--no-renames", "-z", base),
+                 ("diff", "--name-only", "--no-renames", "-z", base, "HEAD"),
+                 ("ls-files", "-o", "--exclude-standard", "-z")):
+        paths.update(f for f in git_out(*args).split("\0") if f)
+    for f in sorted(paths):
+        if Path(f).suffix.lower() in BINARY_SUFFIXES:
+            continue
+        old = git_bytes("show", f"{base}:{f}", ok_missing=True) or b""
+        before = term_counts(old.decode("utf-8", "replace"), forbidden)
+        versions = [git_bytes("show", f"HEAD:{f}", ok_missing=True)]
+        if (ROOT / f).is_file():
+            versions.append((ROOT / f).read_bytes())
+        hit = set()
+        for data in versions:
+            if data is None:
+                continue
+            for i, (now, was) in enumerate(zip(term_counts(data.decode("utf-8", "replace"), forbidden), before), 1):
+                if now > was:
+                    hit.add(i)
+        for i in sorted(hit):
             found.append(f"{f}: has forbidden term #{i} (the reel's creator)")
     return found
 

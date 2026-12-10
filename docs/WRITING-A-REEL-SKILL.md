@@ -13,7 +13,7 @@ The four skills built on 4 Dec 2026 (`youtube-winning-videos`, `youtube-hook-bri
 Only `skills/<id>/SKILL.md` and, optionally, 1-2 files in `skills/<id>/references/`. Then run
 `python3 scripts/skills.py build` and `python3 scripts/skills.py check --forbid-file <file>`, where the
 file lists the reel creator's name, handle and site (one per line). The forbid list is checked against what
-your branch adds compared with `main` (new files, added lines), not text that is already public. Both must pass. Everything else
+your branch adds compared with `origin/main` (new or changed files, as committed and on disk), not text that is already public. Both must pass. Everything else
 (STANDALONE, ACTIVATION, README, catalog) is generated.
 
 - `<id>`: lowercase words joined by hyphens, starting with the platform (`youtube-...`), naming the

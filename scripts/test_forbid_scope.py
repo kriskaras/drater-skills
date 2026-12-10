@@ -67,6 +67,45 @@ class ForbidScopeTest(unittest.TestCase):
         git(self.root, "commit", "-q", "-m", "feat: widget")
         self.assertTrue(any("commit message" in h for h in self.hits()))
 
+    def test_two_word_term_split_over_an_old_and_an_added_line_is_a_hit(self):
+        git(self.root, "checkout", "-q", "main")
+        (self.root / "README.md").write_text("# Skills\n\n- old skill\nJane\n")
+        git(self.root, "commit", "-q", "-am", "jane on main")
+        git(self.root, "checkout", "-q", "skill/new")
+        git(self.root, "merge", "-q", "main")
+        with open(self.root / "README.md", "a") as f:
+            f.write("Doe\n")
+        self.assertEqual(len(skills.forbid_scan(["jane doe"])), 1)
+
+    def test_added_line_starting_with_plus_plus_is_scanned(self):
+        with open(self.root / "README.md", "a") as f:
+            f.write("++ widget\n")
+        self.assertEqual(len(self.hits()), 1)
+
+    def test_changed_file_git_calls_binary_is_scanned(self):
+        (self.root / "data.txt").write_bytes(b"a\0b\n")
+        git(self.root, "add", ".")
+        git(self.root, "commit", "-q", "-m", "data")
+        (self.root / "data.txt").write_bytes(b"a\0b widget\n")
+        self.assertEqual(len(self.hits()), 1)
+
+    def test_non_utf8_change_fails_cleanly_or_scans(self):
+        with open(self.root / "README.md", "ab") as f:
+            f.write(b"\xff\xfe widget\n")
+        self.assertEqual(len(self.hits()), 1)
+
+    def test_word_committed_then_removed_from_the_working_tree_is_a_hit(self):
+        (self.root / "NEW.md").write_text("widget\n")
+        git(self.root, "add", ".")
+        git(self.root, "commit", "-q", "-m", "add new")
+        (self.root / "NEW.md").write_text("clean\n")
+        self.assertTrue(any("NEW.md" in h for h in self.hits()))
+
+    def test_origin_remote_without_origin_main_fails(self):
+        git(self.root, "remote", "add", "origin", "https://example.invalid/x.git")
+        with self.assertRaises(skills.Fail):
+            self.hits()
+
 
 if __name__ == "__main__":
     unittest.main()
