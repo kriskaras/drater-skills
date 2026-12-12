@@ -98,6 +98,24 @@
       "dm_link": "https://tally.so/r/PR5KEQ?skill=youtube-lead-magnet-checklist"
     },
     {
+      "id": "youtube-newest-video-ask",
+      "name": "Put Your Ask on the Video They Find Today",
+      "description": "Finds the free offer your older YouTube titles already ask for, checks your newest video for an ask, and writes the title, first line and pinned comment that move one current ask onto it.",
+      "version": "1.0.0",
+      "category": "content",
+      "status": "published",
+      "capabilities": [
+        "web-fetch",
+        "image-input"
+      ],
+      "standalone_url": "https://raw.githubusercontent.com/kriskaras/drater-skills/main/skills/youtube-newest-video-ask/STANDALONE.md",
+      "native_url": "https://github.com/kriskaras/drater-skills/releases/download/youtube-newest-video-ask-v1.0.0/youtube-newest-video-ask.zip",
+      "page_url": "https://github.com/kriskaras/drater-skills/blob/main/skills/youtube-newest-video-ask",
+      "updated": "2026-12-12",
+      "keyword": "ASK",
+      "dm_link": "https://tally.so/r/PR5KEQ?skill=youtube-newest-video-ask"
+    },
+    {
       "id": "youtube-proof-placement",
       "name": "Put Your Proof Where the Eyes Are",
       "description": "Checks if your YouTube client results get far fewer views than your popular videos, then writes the lines to place one real result inside the videos people already watch.",
