@@ -44,6 +44,24 @@
       "dm_link": "https://tally.so/r/PR5KEQ?skill=web-signup-first-screen"
     },
     {
+      "id": "youtube-header-proof-line",
+      "name": "Put Your Proof Where Your Promise Is",
+      "description": "Checks whether your YouTube channel header shows proof next to its promise, finds proof you already state elsewhere on your channel, and rewrites the header line proof first.",
+      "version": "1.0.0",
+      "category": "content",
+      "status": "published",
+      "capabilities": [
+        "web-fetch",
+        "image-input"
+      ],
+      "standalone_url": "https://raw.githubusercontent.com/kriskaras/drater-skills/main/skills/youtube-header-proof-line/STANDALONE.md",
+      "native_url": "https://github.com/kriskaras/drater-skills/releases/download/youtube-header-proof-line-v1.0.0/youtube-header-proof-line.zip",
+      "page_url": "https://github.com/kriskaras/drater-skills/blob/main/skills/youtube-header-proof-line",
+      "updated": "2026-12-12",
+      "keyword": "HEADER",
+      "dm_link": "https://tally.so/r/PR5KEQ?skill=youtube-header-proof-line"
+    },
+    {
       "id": "youtube-hook-bridge",
       "name": "Build a Bridge From What They Click to What They Need",
       "description": "Finds the gap between the Shorts topics people click and the skill you teach, then writes 3 bridge Shorts that open on the click topic and cross to your skill. Use for YouTube Shorts.",
