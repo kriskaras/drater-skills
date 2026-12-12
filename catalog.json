@@ -62,6 +62,24 @@
       "dm_link": "https://tally.so/r/PR5KEQ?skill=youtube-header-proof-line"
     },
     {
+      "id": "youtube-home-layout-path",
+      "name": "Lay Out Your Channel in the Order Your Promise Runs",
+      "description": "Checks whether your YouTube Home tab runs in the same order as the promise in your banner or bio, and writes a new section order and step-numbered playlist names so new visitors can follow it.",
+      "version": "1.0.0",
+      "category": "content",
+      "status": "published",
+      "capabilities": [
+        "web-fetch",
+        "image-input"
+      ],
+      "standalone_url": "https://raw.githubusercontent.com/kriskaras/drater-skills/main/skills/youtube-home-layout-path/STANDALONE.md",
+      "native_url": "https://github.com/kriskaras/drater-skills/releases/download/youtube-home-layout-path-v1.0.0/youtube-home-layout-path.zip",
+      "page_url": "https://github.com/kriskaras/drater-skills/blob/main/skills/youtube-home-layout-path",
+      "updated": "2026-12-12",
+      "keyword": "PATH",
+      "dm_link": "https://tally.so/r/PR5KEQ?skill=youtube-home-layout-path"
+    },
+    {
       "id": "youtube-hook-bridge",
       "name": "Build a Bridge From What They Click to What They Need",
       "description": "Finds the gap between the Shorts topics people click and the skill you teach, then writes 3 bridge Shorts that open on the click topic and cross to your skill. Use for YouTube Shorts.",
